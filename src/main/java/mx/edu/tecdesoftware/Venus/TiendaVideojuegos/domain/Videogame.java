@@ -6,6 +6,22 @@ public class Videogame {
     private Double price;
     private Integer consoleId;
 
+    private Integer stock = 0;
+    private String category = "Sin clasificar";
+
+    public Integer getStock() { return stock; }
+    public void setStock(Integer stock) { this.stock = stock; }
+    public String getCategory() { return category; }
+    public void setCategory(String category) { this.category = category; }
+
+    private String imageUrl;
+    private String consoleName;
+
+    public String getImageUrl() { return imageUrl; }
+    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
+    public String getConsoleName() { return consoleName; }
+    public void setConsoleName(String consoleName) { this.consoleName = consoleName; }
+
     // GETTERS AND SETTERS
 
 
