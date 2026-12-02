@@ -11,6 +11,9 @@ import mx.edu.tecdesoftware.Venus.TiendaVideojuegos.domain.Videogame;
 import mx.edu.tecdesoftware.Venus.TiendaVideojuegos.domain.service.VideogameService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.web.server.ResponseStatusException;
+import java.util.Map;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -84,6 +87,26 @@ public class VideogameController {
     @ApiResponse(responseCode = "500", description = "Internal server error")
     public ResponseEntity<Videogame> save(@RequestBody Videogame videogame) {
         return new ResponseEntity<>(videogameService.save(videogame), HttpStatus.CREATED);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Videogame> update(@PathVariable("id") int id, @RequestBody Videogame videogame) {
+        return videogameService.update(id, videogame).map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<Map<String, String>> invalid(ResponseStatusException error) {
+        return ResponseEntity.status(error.getStatusCode())
+                .body(Map.of("message", error.getReason() == null ? "No se pudo completar la operación." : error.getReason()));
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<Map<String, String>> referenced(DataIntegrityViolationException error, jakarta.servlet.http.HttpServletRequest request) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(Map.of("message", "DELETE".equals(request.getMethod())
+                        ? "No se puede eliminar el videojuego porque está asociado a compras existentes."
+                        : "No se puede completar la operación porque existen registros relacionados."));
     }
 
     @DeleteMapping("/{id}")
