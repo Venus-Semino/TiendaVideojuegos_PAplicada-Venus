@@ -16,6 +16,8 @@ logs/
 application-local.yml
 application-local.properties
 *.properties
+!gradle/wrapper/gradle-wrapper.properties
+application-dev.properties
 
 ### STS ###
 .apt_generated
@@ -66,3 +68,9 @@ Desktop.ini
 .swp
 *.bak
 *.tmp
+
+# Configuración privada de ejecución
+.env.local
+
+# Variable de entorno Gemini privada
+.gemini.env

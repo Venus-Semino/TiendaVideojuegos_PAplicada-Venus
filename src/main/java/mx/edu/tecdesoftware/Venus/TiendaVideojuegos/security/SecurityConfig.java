@@ -37,7 +37,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/videogames", "/videogames/**", "/consoles", "/consoles/**", "/auth/me").authenticated()
                         .requestMatchers("/assistant/**", "/purchases/simulated", "/purchases/simulated/**").access((authentication, context) -> {
                             var roles=authentication.get().getAuthorities().stream().map(a -> a.getAuthority()).toList();
-                            return new org.springframework.security.authorization.AuthorizationDecision(roles.contains("ROLE_FIREBASE_USER") && !roles.contains("ROLE_CATALOG_ADMIN"));
+                            return new org.springframework.security.authorization.AuthorizationDecision((roles.contains("ROLE_FIREBASE_USER") || roles.contains("ROLE_TWITCH_USER")) && !roles.contains("ROLE_CATALOG_ADMIN"));
                         })
                         .requestMatchers(HttpMethod.POST, "/videogames", "/videogames/**").hasRole("CATALOG_ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/videogames/**").hasRole("CATALOG_ADMIN")
